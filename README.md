@@ -113,9 +113,8 @@ Browser: **http://DEINE-IP:8080**
 Die App bringt **NeuraCell-X®** – die zum Patent angemeldete Schutztechnologie von Ambientika –
 direkt auf einen eigenen Tab, vollständig lokal:
 
-- ☢️ **Radon-Schutz (höchste Priorität).** Bei Radon-Alarm schaltet NeuraCell-X *alle*
-  Geräte in den **Zuluftmodus (Stufe 1)** und erzeugt einen leichten Überdruck gegen
-  eindringendes Radon. Live-Anzeige von Radonwert (Bq/m³) und Schwelle.
+- ☢️ **Radon-Schutz.** Bei Radon-Alarm übernimmt NeuraCell-X die Lüfter und regelt sie so,
+  dass im Raum ein leichter Überdruck entsteht. Live-Anzeige von Radonwert (Bq/m³) und Schwelle.
 - 💧 **Taupunktsteuerung.** Würde Lüften die Raumfeuchte erhöhen, schaltet NeuraCell-X
   die Geräte **aus**; bei guten Bedingungen wird wieder freigegeben. Anzeige von
   Taupunkt innen/außen. **Radon-Schutz hat immer Vorrang.**

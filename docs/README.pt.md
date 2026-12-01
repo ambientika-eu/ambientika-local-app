@@ -110,9 +110,8 @@ Navegador: **http://DEINE-IP:8080**
 A app traz o **NeuraCell-X®** – a tecnologia de proteção da Ambientika com patente pendente –
 diretamente para um separador próprio, totalmente local:
 
-- ☢️ **Proteção contra rádon (prioridade máxima).** Em caso de alarme de rádon, o NeuraCell-X coloca *todos*
-  os dispositivos em **modo de ar de insuflação (nível 1)** e gera uma ligeira sobrepressão contra
-  a entrada de rádon. Indicação em direto do valor de rádon (Bq/m³) e do limiar.
+- ☢️ **Proteção contra rádon.** Em caso de alarme de rádon, o NeuraCell-X assume o controlo dos
+  ventiladores e ajusta-os para que se forme uma ligeira sobrepressão na divisão. Indicação em direto do valor de rádon (Bq/m³) e do limiar.
 - 💧 **Controlo do ponto de orvalho.** Se ventilar aumentasse a humidade ambiente, o NeuraCell-X
   **desliga** os dispositivos; em boas condições, é novamente libertado. Indicação do
   ponto de orvalho interior/exterior. **A proteção contra rádon tem sempre prioridade.**

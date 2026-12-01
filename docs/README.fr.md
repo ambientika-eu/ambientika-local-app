@@ -110,9 +110,8 @@ Navigateur : **http://DEINE-IP:8080**
 L'application intègre **NeuraCell-X®** – la technologie de protection d'Ambientika avec brevet en cours –
 directement dans son propre onglet, entièrement en local :
 
-- ☢️ **Protection radon (priorité maximale).** En cas d'alarme radon, NeuraCell-X met *tous*
-  les appareils en **mode air soufflé (niveau 1)** et crée une légère surpression contre
-  les infiltrations de radon. Affichage en direct de la valeur de radon (Bq/m³) et du seuil.
+- ☢️ **Protection radon.** En cas d'alarme radon, NeuraCell-X prend la main sur les ventilateurs
+  et les pilote de sorte qu'une légère surpression s'établisse dans la pièce. Affichage en direct de la valeur de radon (Bq/m³) et du seuil.
 - 💧 **Contrôle du point de rosée.** Si ventiler augmentait l'humidité ambiante, NeuraCell-X
   **éteint** les appareils ; lorsque les conditions sont bonnes, la ventilation est de nouveau libérée. Affichage du
   point de rosée intérieur/extérieur. **La protection radon est toujours prioritaire.**
