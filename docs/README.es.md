@@ -110,9 +110,8 @@ Navegador: **http://DEINE-IP:8080**
 La aplicación lleva **NeuraCell-X®** – la tecnología de protección de Ambientika con patente en trámite –
 directamente a su propia pestaña, totalmente en local:
 
-- ☢️ **Protección contra radón (máxima prioridad).** En caso de alarma de radón, NeuraCell-X pone *todos*
-  los dispositivos en **modo de impulsión (nivel 1)** y genera una ligera sobrepresión contra
-  la entrada de radón. Visualización en directo del valor de radón (Bq/m³) y el umbral.
+- ☢️ **Protección contra radón.** En caso de alarma de radón, NeuraCell-X toma el control de los
+  ventiladores y los ajusta para que se forme una ligera sobrepresión en la estancia. Visualización en directo del valor de radón (Bq/m³) y el umbral.
 - 💧 **Control del punto de rocío.** Si ventilar aumentara la humedad ambiente, NeuraCell-X
   **apaga** los dispositivos; con buenas condiciones se vuelve a liberar. Visualización del
   punto de rocío interior/exterior. **La protección contra radón tiene siempre prioridad.**

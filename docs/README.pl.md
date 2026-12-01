@@ -110,9 +110,8 @@ Przeglądarka: **http://DEINE-IP:8080**
 Aplikacja udostępnia **NeuraCell-X®** – zgłoszoną do opatentowania technologię ochronną Ambientika –
 bezpośrednio na osobnej karcie, w pełni lokalnie:
 
-- ☢️ **Ochrona przed radonem (najwyższy priorytet).** Przy alarmie radonowym NeuraCell-X przełącza *wszystkie*
-  urządzenia w **tryb nawiewu (poziom 1)** i wytwarza lekkie nadciśnienie przeciwdziałające
-  przenikaniu radonu. Podgląd na żywo wartości radonu (Bq/m³) i progu.
+- ☢️ **Ochrona przed radonem.** Przy alarmie radonowym NeuraCell-X przejmuje sterowanie wentylatorami
+  i ustawia je tak, aby w pomieszczeniu powstało lekkie nadciśnienie. Podgląd na żywo wartości radonu (Bq/m³) i progu.
 - 💧 **Sterowanie punktem rosy.** Jeśli wentylacja zwiększyłaby wilgotność w pomieszczeniu, NeuraCell-X
   **wyłącza** urządzenia; przy dobrych warunkach ponownie je odblokowuje. Wskazanie
   punktu rosy wewn./zewn. **Ochrona przed radonem ma zawsze pierwszeństwo.**
