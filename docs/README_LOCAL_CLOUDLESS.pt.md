@@ -94,8 +94,8 @@ referência; quando todas as proteções cessam, executa um **restauro exato**.
 Cada restauro é **confirmado pelo estado seguinte da unidade**. Se ainda mostrar um modo de proteção (OFF / insuflação) — por estar offline na libertação ou a ligação ter caído sem aviso — o restauro é reenviado (máx. 3 vezes, pelo menos 20 s de intervalo). Se mostrar outro modo, alguém o alterou entretanto e isso prevalece. Com `STATE_FILE` sobrevive a um **reinício do bridge**: uma proteção ativa mantém-se até a entrada que a causou voltar a reportar, no máximo `NC_INPUT_TTL`.
 
 - **Proteção contra rádon** — dispara quando `radon/alarm=ON` ou `radon/value ≥
-  RADON_THRESHOLD`. Todos os dispositivos → `INTAKE` em `LOW` (ligeira sobrepressão de
-  ar fresco). Os comandos `/set` normais são suprimidos enquanto está ativa.
+  RADON_THRESHOLD`. O NeuraCell-X cria uma zona de sobrepressão na divisão (definição: `RADON_PROTECT_MODE` /
+  `RADON_PROTECT_FAN`). Os comandos `/set` normais são suprimidos enquanto está ativa.
 - **Controlo do ponto de orvalho (Controlo do ponto de orvalho)** — dispara quando
   `dewpoint/block=ON`, ou automaticamente quando o ponto de orvalho **exterior** é
   igual ou superior ao ponto de orvalho interior (menos `DEWPOINT_MARGIN`), ou seja,

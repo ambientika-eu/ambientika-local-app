@@ -111,7 +111,7 @@ Aplikace přináší **NeuraCell-X®** – patentově přihlášenou ochrannou t
 přímo do vlastní záložky, plně lokálně:
 
 - ☢️ **Ochrana proti radonu.** Při radonovém alarmu převezme NeuraCell-X řízení ventilátorů a
-  nastaví je tak, aby v místnosti vznikl mírný přetlak. Živé zobrazení hodnoty radonu (Bq/m³) a prahu.
+  nastaví je tak, aby v místnosti vznikla přetlaková zóna. Živé zobrazení hodnoty radonu (Bq/m³) a prahu.
 - 💧 **Řízení podle rosného bodu.** Pokud by větrání zvýšilo vlhkost v místnosti, NeuraCell-X
   zařízení **vypne**; při dobrých podmínkách je opět uvolní. Zobrazení
   rosného bodu uvnitř/venku. **Ochrana proti radonu má vždy přednost.**

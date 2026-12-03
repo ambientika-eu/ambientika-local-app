@@ -95,7 +95,7 @@ le protezioni si azzerano esegue un **ripristino esatto**.
 Ogni ripristino viene **confermato dallo stato successivo dell'unità**. Se l'unità mostra ancora una modalità di protezione (OFF / immissione) — perché era offline al rilascio o la connessione è caduta senza avviso — il ripristino viene ripetuto (max 3 volte, almeno 20 s di distanza). Se mostra un'altra modalità, qualcuno l'ha cambiata nel frattempo e vale quella. Con `STATE_FILE` funziona anche dopo un **riavvio del bridge**: una protezione attiva resta attiva finché l'ingresso che l'ha causata non si ripresenta, al massimo `NC_INPUT_TTL`.
 
 - **Protezione dal radon** — si attiva quando `radon/alarm=ON` oppure `radon/value ≥
-  RADON_THRESHOLD`. Tutte le unità → `INTAKE` a `LOW` (leggera sovrapressione di aria fresca).
+  RADON_THRESHOLD`. NeuraCell-X crea nell'ambiente una zona in sovrapressione (impostazione: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   I normali comandi `/set` vengono soppressi mentre è attiva.
 - **Controllo del punto di rugiada (Taupunktsteuerung)** — si attiva quando `dewpoint/block=ON`, oppure
   automaticamente quando il punto di rugiada **esterno** è pari o superiore a quello interno

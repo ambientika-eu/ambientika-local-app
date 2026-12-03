@@ -5,6 +5,13 @@ Alle nennenswerten Änderungen an diesem Repository. Format angelehnt an
 
 ## [Unreleased]
 
+### Geändert
+
+- NeuraCell-X-Tab (11 Sprachen): Radon-Schutz heißt jetzt „Überdruckzone“ – „Bei Radon-Alarm übernimmt
+  NeuraCell-X die Lüfter und regelt sie so, dass im Raum eine Überdruckzone entsteht.“ Statusanzeige
+  „Radonschutz aktiv · Überdruckzone“. Der Hinweistext nennt keinen Vorrang und keine Betriebsart mehr.
+- README und Dokumentation (11 Sprachen) gleich formuliert; `docs/screenshots/neuracell-x-de.webp`.
+
 ## [1.3.0] – 2026-11-11 – Home Assistant: Add-on-Profil im lokalen Betrieb
 
 ### Erweitert (lokaler Betrieb ohne Server, `ambientika_local_bridge.py`)

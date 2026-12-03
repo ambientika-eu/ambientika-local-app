@@ -93,7 +93,7 @@ skydd upphör utför den en **exakt återställning**.
 Varje återställning **bekräftas av enhetens nästa status**. Visar den fortfarande ett skyddsläge (AV / tilluft) — för att den var offline vid frigivningen eller anslutningen föll bort tyst — skickas återställningen igen (högst 3 gånger, minst 20 s mellan). Visar den ett annat läge har någon ändrat det under tiden och det gäller. Med `STATE_FILE` överlever det en **omstart av bryggan**: ett aktivt skydd förblir aktivt tills den utlösande indatan rapporterar igen, högst `NC_INPUT_TTL`.
 
 - **Radonskydd** — utlöses när `radon/alarm=ON` eller `radon/value ≥
-  RADON_THRESHOLD`. Alla enheter → `INTAKE` vid `LOW` (skonsamt friskluftsövertryck).
+  RADON_THRESHOLD`. NeuraCell-X bygger upp en övertryckszon i rummet (inställning: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Normala `/set`-kommandon undertrycks medan det är aktivt.
 - **Daggpunktsstyrning** — utlöses när `dewpoint/block=ON`, eller
   automatiskt när daggpunkten **ute** ligger på/över daggpunkten inne
