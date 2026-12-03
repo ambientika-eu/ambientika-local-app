@@ -114,7 +114,7 @@ Die App bringt **NeuraCell-X®** – die zum Patent angemeldete Schutztechnologi
 direkt auf einen eigenen Tab, vollständig lokal:
 
 - ☢️ **Radon-Schutz.** Bei Radon-Alarm übernimmt NeuraCell-X die Lüfter und regelt sie so,
-  dass im Raum ein leichter Überdruck entsteht. Live-Anzeige von Radonwert (Bq/m³) und Schwelle.
+  dass im Raum eine Überdruckzone entsteht. Live-Anzeige von Radonwert (Bq/m³) und Schwelle.
 - 💧 **Taupunktsteuerung.** Würde Lüften die Raumfeuchte erhöhen, schaltet NeuraCell-X
   die Geräte **aus**; bei guten Bedingungen wird wieder freigegeben. Anzeige von
   Taupunkt innen/außen. **Radon-Schutz hat immer Vorrang.**

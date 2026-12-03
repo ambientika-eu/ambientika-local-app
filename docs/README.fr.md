@@ -111,7 +111,7 @@ L'application intègre **NeuraCell-X®** – la technologie de protection d'Ambi
 directement dans son propre onglet, entièrement en local :
 
 - ☢️ **Protection radon.** En cas d'alarme radon, NeuraCell-X prend la main sur les ventilateurs
-  et les pilote de sorte qu'une légère surpression s'établisse dans la pièce. Affichage en direct de la valeur de radon (Bq/m³) et du seuil.
+  et les pilote de sorte qu'une zone de surpression s'établisse dans la pièce. Affichage en direct de la valeur de radon (Bq/m³) et du seuil.
 - 💧 **Contrôle du point de rosée.** Si ventiler augmentait l'humidité ambiante, NeuraCell-X
   **éteint** les appareils ; lorsque les conditions sont bonnes, la ventilation est de nouveau libérée. Affichage du
   point de rosée intérieur/extérieur. **La protection radon est toujours prioritaire.**

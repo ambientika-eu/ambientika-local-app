@@ -94,7 +94,7 @@ ochrony ustąpią, wykonuje **dokładne przywrócenie**.
 Każde przywrócenie jest **potwierdzane kolejnym statusem urządzenia**. Jeśli nadal pokazuje tryb ochronny (WYŁ. / nawiew) — bo było offline przy zwolnieniu albo połączenie zerwało się bez sygnału — przywrócenie jest wysyłane ponownie (maks. 3 razy, co najmniej 20 s odstępu). Jeśli pokazuje inny tryb, ktoś go w międzyczasie zmienił i to obowiązuje. Z `STATE_FILE` działa to także po **restarcie bridge'a**: aktywna ochrona pozostaje aktywna, aż wejście, które ją wywołało, znów się zgłosi, najwyżej `NC_INPUT_TTL`.
 
 - **Ochrona przed radonem** — wyzwalana, gdy `radon/alarm=ON` lub `radon/value ≥
-  RADON_THRESHOLD`. Wszystkie urządzenia → `INTAKE` na `LOW` (łagodne nadciśnienie świeżego powietrza).
+  RADON_THRESHOLD`. NeuraCell-X wytwarza w pomieszczeniu strefę nadciśnienia (ustawienie: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Normalne polecenia `/set` są blokowane, gdy jest aktywna.
 - **Sterowanie punktem rosy (Taupunktsteuerung)** — wyzwalane, gdy `dewpoint/block=ON`, lub
   automatycznie, gdy **zewnętrzny** punkt rosy jest równy lub wyższy od wewnętrznego punktu rosy

@@ -95,7 +95,7 @@ les protections sont levées, il effectue une **restauration exacte**.
 Chaque restauration est **confirmée par l'état suivant de l'appareil**. S'il affiche encore un mode de protection (OFF / insufflation) — parce qu'il était hors ligne à la levée ou que sa connexion est tombée sans bruit — la restauration est renvoyée (au plus 3 fois, à 20 s d'intervalle minimum). S'il affiche un autre mode, quelqu'un l'a modifié entre-temps et ce choix prévaut. Avec `STATE_FILE`, cela survit à un **redémarrage du bridge** : une protection active le reste jusqu'au retour de l'entrée qui l'a déclenchée, au plus `NC_INPUT_TTL`.
 
 - **Protection radon** — se déclenche lorsque `radon/alarm=ON` ou `radon/value ≥
-  RADON_THRESHOLD`. Tous les appareils → `INTAKE` à `LOW` (légère surpression d'air frais).
+  RADON_THRESHOLD`. NeuraCell-X établit une zone de surpression dans la pièce (réglage : `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Les commandes `/set` normales sont supprimées tant qu'elle est active.
 - **Contrôle du point de rosée (Taupunktsteuerung)** — se déclenche lorsque `dewpoint/block=ON`, ou
   automatiquement lorsque le point de rosée **extérieur** est égal ou supérieur au point de rosée intérieur

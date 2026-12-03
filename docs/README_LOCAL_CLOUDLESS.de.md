@@ -108,7 +108,7 @@ Lüften eindeutig erlauben. Offene Wiederherstellungen stehen in `pendingRestore
 `ambientika/neuracell/state`.
 
 - **Radon-Schutz** — löst aus, wenn `radon/alarm=ON` oder `radon/value ≥
-  RADON_THRESHOLD`. Alle Geräte → `INTAKE` bei `LOW` (sanfter Frischluft-Überdruck).
+  RADON_THRESHOLD`. NeuraCell-X regelt eine Überdruckzone im Raum (Einstellung: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Normale `/set`-Befehle werden während der Aktivität unterdrückt.
 - **Taupunktsteuerung** — löst aus, wenn `dewpoint/block=ON`, oder
   automatisch, wenn der **Außen-Taupunkt** auf oder über dem Innen-Taupunkt liegt

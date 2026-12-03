@@ -94,7 +94,7 @@ las protecciones se desactivan, realiza una **restauración exacta**.
 Cada restauración se **confirma con el siguiente estado de la unidad**. Si todavía muestra un modo de protección (OFF / impulsión) — porque estaba desconectada al liberar o su conexión cayó sin aviso — la restauración se reenvía (máx. 3 veces, al menos 20 s entre intentos). Si muestra otro modo, alguien lo cambió entretanto y ese cambio prevalece. Con `STATE_FILE` sobrevive a un **reinicio del bridge**: una protección activa sigue activa hasta que vuelve la entrada que la causó, como máximo `NC_INPUT_TTL`.
 
 - **Protección contra radón** — se activa cuando `radon/alarm=ON` o `radon/value ≥
-  RADON_THRESHOLD`. Todos los dispositivos → `INTAKE` a `LOW` (ligera sobrepresión de aire fresco).
+  RADON_THRESHOLD`. NeuraCell-X genera una zona de sobrepresión en la estancia (ajuste: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Los comandos `/set` normales se suprimen mientras está activa.
 - **Control del punto de rocío (Taupunktsteuerung)** — se activa cuando `dewpoint/block=ON`, o
   automáticamente cuando el punto de rocío **exterior** es igual o superior al punto de rocío interior

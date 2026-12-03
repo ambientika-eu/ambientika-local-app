@@ -111,7 +111,7 @@ De app brengt **NeuraCell-X®** – de patent-aangevraagde beschermingstechnolog
 rechtstreeks op een eigen tab, volledig lokaal:
 
 - ☢️ **Radonbescherming.** Bij een radonalarm neemt NeuraCell-X de ventilatoren over en stuurt ze
-  zo aan dat er in de ruimte een lichte overdruk ontstaat. Live-weergave van radonwaarde (Bq/m³) en drempel.
+  zo aan dat er in de ruimte een overdrukzone ontstaat. Live-weergave van radonwaarde (Bq/m³) en drempel.
 - 💧 **Dauwpuntregeling.** Zou ventileren de ruimtevochtigheid verhogen, dan schakelt NeuraCell-X
   de apparaten **uit**; bij goede omstandigheden wordt weer vrijgegeven. Weergave van
   dauwpunt binnen/buiten. **Radonbescherming heeft altijd voorrang.**

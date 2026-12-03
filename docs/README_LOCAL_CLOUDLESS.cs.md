@@ -93,7 +93,7 @@ se všechny ochrany zruší, provede **přesné obnovení**.
 Každé obnovení **potvrzuje následující stav jednotky**. Pokud stále ukazuje ochranný režim (VYP / přívod) — protože byla při uvolnění offline nebo spojení tiše spadlo — obnovení se pošle znovu (max. 3×, nejméně 20 s odstup). Ukazuje-li jiný režim, někdo ho mezitím změnil a platí ten. Se `STATE_FILE` to přežije i **restart bridge**: aktivní ochrana zůstane aktivní, dokud se neozve vstup, který ji vyvolal, nejdéle `NC_INPUT_TTL`.
 
 - **Ochrana proti radonu** — sepne, když `radon/alarm=ON` nebo `radon/value ≥
-  RADON_THRESHOLD`. Všechny jednotky → `INTAKE` na `LOW` (mírný přetlak čerstvého vzduchu).
+  RADON_THRESHOLD`. NeuraCell-X vytvoří v místnosti přetlakovou zónu (nastavení: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Běžné příkazy `/set` jsou během aktivity potlačeny.
 - **Řízení podle rosného bodu (Řízení podle rosného bodu)** — sepne, když `dewpoint/block=ON`, nebo
   automaticky, když je **venkovní** rosný bod na úrovni vnitřního rosného bodu nebo nad ním

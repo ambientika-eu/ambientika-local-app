@@ -105,7 +105,7 @@ normal operation, holds until fresh weather data clearly allows ventilation. Ope
 `pendingRestore` of `ambientika/neuracell/state`.
 
 - **Radon protection** — trips when `radon/alarm=ON` or `radon/value ≥
-  RADON_THRESHOLD`. All units → `INTAKE` at `LOW` (gentle fresh-air overpressure).
+  RADON_THRESHOLD`. NeuraCell-X creates an overpressure zone in the room (settings: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Normal `/set` commands are suppressed while active.
 - **Dew-point control (Taupunktsteuerung)** — trips when `dewpoint/block=ON`, or
   automatically when the **outdoor** dew point is at/above the indoor dew point

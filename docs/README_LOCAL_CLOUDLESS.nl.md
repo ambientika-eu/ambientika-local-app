@@ -93,7 +93,7 @@ beschermingen zijn opgeheven, voert hij een **exact herstel** uit.
 Elk herstel wordt **bevestigd door de volgende status van de unit**. Toont die nog een beschermingsmodus (UIT / toevoer) — omdat hij bij de vrijgave offline was of de verbinding stil wegviel — dan wordt het herstel opnieuw gestuurd (max. 3 keer, minstens 20 s ertussen). Toont hij een andere modus, dan heeft iemand die intussen gewijzigd en geldt die. Met `STATE_FILE` overleeft dit een **herstart van de bridge**: een actieve bescherming blijft actief tot de veroorzakende invoer zich weer meldt, hoogstens `NC_INPUT_TTL`.
 
 - **Radonbescherming** — activeert wanneer `radon/alarm=ON` of `radon/value ≥
-  RADON_THRESHOLD`. Alle toestellen → `INTAKE` op `LOW` (lichte verse-lucht-overdruk).
+  RADON_THRESHOLD`. NeuraCell-X laat in de ruimte een overdrukzone ontstaan (instelling: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Normale `/set`-commando's worden onderdrukt zolang actief.
 - **Dauwpuntregeling (Taupunktsteuerung)** — activeert wanneer `dewpoint/block=ON`, of
   automatisch wanneer het **buiten**dauwpunt gelijk aan/hoger dan het binnendauwpunt is

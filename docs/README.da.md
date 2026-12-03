@@ -111,7 +111,7 @@ Appen bringer **NeuraCell-X®** – Ambientikas patentanmeldte beskyttelsestekno
 direkte til sin egen fane, fuldstændigt lokalt:
 
 - ☢️ **Radonbeskyttelse.** Ved radonalarm overtager NeuraCell-X ventilatorerne og styrer dem,
-  så der opstår et let overtryk i rummet. Live-visning af radonværdi (Bq/m³) og tærskel.
+  så der opstår en overtrykszone i rummet. Live-visning af radonværdi (Bq/m³) og tærskel.
 - 💧 **Dugpunktsstyring.** Hvis ventilation ville øge rumfugtigheden, slår NeuraCell-X
   enhederne **fra**; ved gode forhold frigives de igen. Visning af
   dugpunkt inde/ude. **Radonbeskyttelse har altid forrang.**

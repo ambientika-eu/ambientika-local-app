@@ -111,7 +111,7 @@ Aplikacja udostępnia **NeuraCell-X®** – zgłoszoną do opatentowania technol
 bezpośrednio na osobnej karcie, w pełni lokalnie:
 
 - ☢️ **Ochrona przed radonem.** Przy alarmie radonowym NeuraCell-X przejmuje sterowanie wentylatorami
-  i ustawia je tak, aby w pomieszczeniu powstało lekkie nadciśnienie. Podgląd na żywo wartości radonu (Bq/m³) i progu.
+  i ustawia je tak, aby w pomieszczeniu powstała strefa nadciśnienia. Podgląd na żywo wartości radonu (Bq/m³) i progu.
 - 💧 **Sterowanie punktem rosy.** Jeśli wentylacja zwiększyłaby wilgotność w pomieszczeniu, NeuraCell-X
   **wyłącza** urządzenia; przy dobrych warunkach ponownie je odblokowuje. Wskazanie
   punktu rosy wewn./zewn. **Ochrona przed radonem ma zawsze pierwszeństwo.**

@@ -111,7 +111,7 @@ L'app porta **NeuraCell-X®** – la tecnologia di protezione di Ambientika in c
 direttamente in una scheda dedicata, in modo completamente locale:
 
 - ☢️ **Protezione dal radon.** In caso di allarme radon, NeuraCell-X prende il controllo dei
-  ventilatori e li gestisce in modo che nell'ambiente si crei una leggera sovrapressione. Visualizzazione in tempo reale del valore di radon (Bq/m³) e della soglia.
+  ventilatori e li gestisce in modo che nell'ambiente si crei una zona in sovrapressione. Visualizzazione in tempo reale del valore di radon (Bq/m³) e della soglia.
 - 💧 **Controllo del punto di rugiada.** Se la ventilazione dovesse aumentare l'umidità dell'ambiente, NeuraCell-X
   **spegne** i dispositivi; in condizioni favorevoli vengono riattivati. Visualizzazione del
   punto di rugiada interno/esterno. **La protezione dal radon ha sempre la precedenza.**

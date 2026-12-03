@@ -95,7 +95,7 @@ gendannelse**.
 Hver gendannelse **bekræftes af enhedens næste status**. Viser den stadig en beskyttelsestilstand (FRA / indblæsning) — fordi den var offline ved frigivelsen eller forbindelsen faldt stille ud — sendes gendannelsen igen (højst 3 gange, mindst 20 s imellem). Viser den en anden tilstand, har nogen ændret den imens, og det gælder. Med `STATE_FILE` overlever det en **genstart af bridgen**: en aktiv beskyttelse forbliver aktiv, indtil det udløsende input melder sig igen, højst `NC_INPUT_TTL`.
 
 - **Radonbeskyttelse** — udløses, når `radon/alarm=ON` eller `radon/value ≥
-  RADON_THRESHOLD`. Alle enheder → `INTAKE` ved `LOW` (blidt friskluft-overtryk).
+  RADON_THRESHOLD`. NeuraCell-X opbygger en overtrykszone i rummet (indstilling: `RADON_PROTECT_MODE` / `RADON_PROTECT_FAN`).
   Normale `/set`-kommandoer undertrykkes, mens den er aktiv.
 - **Dugpunktsstyring** — udløses, når `dewpoint/block=ON`, eller
   automatisk, når det **udendørs** dugpunkt er på/over det indendørs dugpunkt

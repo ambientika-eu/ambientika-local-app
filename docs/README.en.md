@@ -112,7 +112,7 @@ The app brings **NeuraCell-X®** – Ambientika's patent-pending protection tech
 directly onto its own tab, fully locally:
 
 - ☢️ **Radon protection.** On a radon alarm, NeuraCell-X takes over the fans and controls them
-  so that a slight overpressure builds up in the room. Live display of the radon value (Bq/m³) and threshold.
+  so that an overpressure zone builds up in the room. Live display of the radon value (Bq/m³) and threshold.
 - 💧 **Dew-point control.** If ventilating would increase indoor humidity, NeuraCell-X switches
   the devices **off**; under good conditions it releases them again. Displays the
   dew point indoors/outdoors. **Radon protection always takes precedence.**
