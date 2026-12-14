@@ -84,6 +84,16 @@ Prohlížeč: **http://DEINE-IP:8080**
 
 > Na mobilu: Přidat na plochu → jako nativní aplikace!
 
+### 5. Aktualizace
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` zachová vaše vlastní změny (např. v `docker-compose.yml`) a funguje i tehdy, když samotné `git pull` skončí hlášením „divergent branches“.
+
 ---
 
 ## 📱 Funkce

@@ -84,6 +84,16 @@ Browser: **http://DEINE-IP:8080**
 
 > On your phone: Add to home screen → just like a native app!
 
+### 5. Update
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` keeps your own changes (e.g. to `docker-compose.yml`) and also works when a plain `git pull` stops with “divergent branches”.
+
 ---
 
 ## 📱 Features

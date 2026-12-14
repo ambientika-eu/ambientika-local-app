@@ -84,6 +84,16 @@ Browser: **http://DEINE-IP:8080**
 
 > Op mobiel: Toevoegen aan het startscherm → net als een native app!
 
+### 5. Bijwerken
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` behoudt je eigen wijzigingen (bijv. in `docker-compose.yml`) en werkt ook wanneer alleen `git pull` stopt met ‘divergent branches’.
+
 ---
 
 ## 📱 Features

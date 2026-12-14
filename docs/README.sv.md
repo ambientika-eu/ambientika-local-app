@@ -84,6 +84,16 @@ Webbläsare: **http://DEINE-IP:8080**
 
 > På mobilen: Lägg till på hemskärmen → precis som en inbyggd app!
 
+### 5. Uppdatera
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` behåller dina egna ändringar (t.ex. i `docker-compose.yml`) och fungerar även när enbart `git pull` avbryts med ”divergent branches”.
+
 ---
 
 ## 📱 Funktioner

@@ -84,6 +84,16 @@ Przeglądarka: **http://DEINE-IP:8080**
 
 > Na telefonie: dodaj do ekranu głównego → jak natywna aplikacja!
 
+### 5. Aktualizacja
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` zachowuje własne zmiany (np. w `docker-compose.yml`) i działa także wtedy, gdy samo `git pull` kończy się komunikatem „divergent branches”.
+
 ---
 
 ## 📱 Funkcje

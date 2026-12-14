@@ -84,6 +84,16 @@ Navegador: **http://DEINE-IP:8080**
 
 > No telemóvel: adicionar ao ecrã inicial → como uma app nativa!
 
+### 5. Atualizar
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` mantém as suas próprias alterações (p. ex. em `docker-compose.yml`) e funciona também quando o `git pull` sozinho para com «divergent branches».
+
 ---
 
 ## 📱 Funcionalidades

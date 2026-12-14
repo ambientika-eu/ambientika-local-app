@@ -86,6 +86,16 @@ Browser: **http://DEINE-IP:8080**
 
 > Auf dem Handy: Zum Startbildschirm hinzufügen → wie eine native App!
 
+### 5. Aktualisieren
+
+```bash
+git pull --rebase --autostash
+docker compose pull
+docker compose up -d --build
+```
+
+`--rebase --autostash` behält deine eigenen Änderungen (z. B. an `docker-compose.yml`) und funktioniert auch, wenn `git pull` allein mit „divergent branches“ abbricht.
+
 ---
 
 ## 📱 Features
