@@ -1,4 +1,4 @@
-🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · **FR** · [ES](README.es.md) · [NL](README.nl.md) · [PL](README.pl.md) · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · [CS](README.cs.md)
+🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · **FR** · [ES](README.es.md) · [NL](README.nl.md) · [PL](README.pl.md) · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · [CS](README.cs.md) · [SL](README.sl.md)
 
 # Ambientika Local App 🏠
 
@@ -107,6 +107,7 @@ docker compose up -d --build
 | Indication d'alarme de filtre | ✅ |
 | **NeuraCell-X® – Protection radon (brevet en cours)** | ✅ |
 | **NeuraCell-X® – Contrôle du point de rosée** | ✅ |
+| **Gardien du free cooling – écart minimal, durée de maintien, capteur sur la maison, journal** | ✅ |
 | PWA – installable sur mobile et PC | ✅ |
 | Mode hors ligne (Service Worker) | ✅ |
 | Mises à jour en direct par WebSocket | ✅ |
@@ -136,6 +137,58 @@ directement dans son propre onglet, entièrement en local :
 
 **Nouveaux endpoints de l'API :** `GET /api/neuracell`, `POST /api/neuracell/radon` `{active}`,
 `POST /api/neuracell/dewpoint` `{block}`.
+
+---
+
+## ❄️ Gardien du free cooling
+
+Le mode SMART des unités compare la valeur intérieure du master avec la valeur extérieure d'une
+**station météo des environs**. Lorsque les deux sont proches, l'écart de la station décide à lui seul
+si le free cooling démarre – et les unités peuvent rafraîchir alors qu'il fait plus chaud dehors. Le
+gardien remplace cette décision en local, avec une valeur extérieure mesurée sur la maison :
+
+| | |
+|---|---|
+| **Démarrage** | intérieur > 24 °C **et** extérieur > 20 °C **et** intérieur − extérieur ≥ **3,0 K** |
+| **Fin** | intérieur − extérieur < **1,0 K**, intérieur ≤ 23,5 °C ou extérieur ≤ 19,7 °C (20 °C − 0,3 K de bande morte) |
+| **Immédiatement** | air extérieur pas plus frais que l'air intérieur, aucune valeur extérieure valide (plus ancienne que 60 min), gardien désactivé |
+| **Durée de maintien** | après chaque commutation, au moins **15 min** dans le nouvel état |
+
+- Au repos, les masters fonctionnent en **AUTO** (récupération de chaleur). Pour rafraîchir, le gardien règle
+  le **flux d'air Master→Slave** (niveau 2 le jour, niveau 1 la nuit), comme le fait le firmware SMART pour le
+  free cooling ; le capteur intérieur se trouve dans la partie basse du boîtier et mesure la température
+  ambiante, la valeur moyennée du bridge et l'hystérésis de fin absorbent l'influence du flux d'air
+  (Slave→Master peut être choisi comme `cool_mode`). Ensuite, le gardien rétablit **exactement** l'état
+  précédent. Tant qu'il est actif, il remplace SMART sur les unités commandées par le mode de repos (désactivable).
+- **Robuste en pratique :** un démarrage n'est considéré comme confirmé que lorsque l'unité signale le mode de
+  rafraîchissement ; une commande arrivée en retard est prise en compte, un rétablissement non confirmé est
+  répété (visible sous « Restore not confirmed »). Après une phase de protection NeuraCell-X ou une interruption
+  du bridge, un délai de grâce s'applique ; des données d'unité anciennes (> 10 min) ou un bridge signalé hors
+  ligne bloquent toute décision, les valeurs MQTT retained sont ignorées.
+- **Valeur extérieure** – un capteur sur la maison a toujours la priorité, une station météo n'est que la
+  solution de repli :
+  - MQTT `ambientika/weather` → `{"temperature": 21.4, "humidity": 60}` (Shelly, ESPHome,
+    Home Assistant …) ou `ambientika/dewpoint/outdoor_temp` (nombre seul, le même topic que
+    le calcul du point de rosée de NeuraCell-X)
+  - HTTP `POST /api/freecooling/outdoor` `{"temperature": 21.4, "humidity": 60, "kind": "sensor"}`
+  - OpenWeatherMap interrogé par le backend (`OWM_API_KEY`, `OWM_LOCATION` dans `.env`) ; la PWA transmet
+    aussi sa valeur OpenWeatherMap comme solution de repli
+- Arrêt, Absence, Surveillance et les modes de flux d'air choisis à la main **ne sont pas touchés**. Si
+  quelqu'un change de mode pendant le rafraîchissement, le gardien se retire pour une pause (60 min).
+  **NeuraCell-X (radon/point de rosée) a toujours la priorité.**
+- **Journal** – chaque commutation est enregistrée dans SQLite (400 jours) avec la valeur intérieure/extérieure,
+  la source et l'âge de la valeur extérieure, le mode avant/après et la raison, et peut être exportée en CSV.
+  Le fonctionnement de l'installation est ainsi vérifiable.
+
+Activation et réglage dans l'onglet **❄️ Free Cooling** de l'application (ou `FREECOOLING_ENABLED=true`
+dans `.env` ; les valeurs de l'application l'emportent et survivent à un redémarrage). Par défaut, le gardien
+commande tous les **masters** – les slaves d'une zone suivent leur master ; des unités précises peuvent être
+sélectionnées expressément. Le niveau de nuit s'applique dans l'obscurité (capteur crépusculaire de l'unité) ou
+pendant une plage de nuit fixe (`22:00-06:00`, fuseau horaire `TZ`).
+
+**API :** `GET /api/freecooling` (état), `GET|PUT /api/freecooling/config`,
+`GET /api/freecooling/log` et `/log.csv`, `POST /api/freecooling/outdoor`,
+`POST /api/freecooling/evaluate`.
 
 ---
 

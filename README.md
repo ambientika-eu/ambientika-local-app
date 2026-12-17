@@ -1,4 +1,4 @@
-🌐 **DE** · [EN](docs/README.en.md) · [IT](docs/README.it.md) · [FR](docs/README.fr.md) · [ES](docs/README.es.md) · [NL](docs/README.nl.md) · [PL](docs/README.pl.md) · [PT](docs/README.pt.md) · [SV](docs/README.sv.md) · [DA](docs/README.da.md) · [CS](docs/README.cs.md)
+🌐 **DE** · [EN](docs/README.en.md) · [IT](docs/README.it.md) · [FR](docs/README.fr.md) · [ES](docs/README.es.md) · [NL](docs/README.nl.md) · [PL](docs/README.pl.md) · [PT](docs/README.pt.md) · [SV](docs/README.sv.md) · [DA](docs/README.da.md) · [CS](docs/README.cs.md) · [SL](docs/README.sl.md)
 
 # Ambientika Local App 🏠
 

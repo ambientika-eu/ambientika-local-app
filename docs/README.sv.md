@@ -1,4 +1,4 @@
-🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [PL](README.pl.md) · [PT](README.pt.md) · **SV** · [DA](README.da.md) · [CS](README.cs.md)
+🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [PL](README.pl.md) · [PT](README.pt.md) · **SV** · [DA](README.da.md) · [CS](README.cs.md) · [SL](README.sl.md)
 
 # Ambientika Local App 🏠
 
@@ -107,6 +107,7 @@ docker compose up -d --build
 | Visning av filterlarm | ✅ |
 | **NeuraCell-X® – Radonskydd (patentsökt)** | ✅ |
 | **NeuraCell-X® – Daggpunktsstyrning** | ✅ |
+| **Free cooling-vakt – minsta skillnad, hålltid, givare vid huset, logg** | ✅ |
 | PWA – installerbar på mobil och PC | ✅ |
 | Offline-läge (Service Worker) | ✅ |
 | WebSocket-liveuppdateringar | ✅ |
@@ -135,6 +136,56 @@ direkt på en egen flik, helt lokalt:
 
 **Nya API-endpunkter:** `GET /api/neuracell`, `POST /api/neuracell/radon` `{active}`,
 `POST /api/neuracell/dewpoint` `{block}`.
+
+---
+
+## ❄️ Free cooling-vakt
+
+Aggregatens SMART-läge jämför masterns innevärde med utevärdet från en
+**väderstation i närheten**. När de två ligger nära varandra avgör enbart stationens avvikelse om free
+cooling startar – och då kan aggregaten kyla trots att det är varmare ute. Vakten ersätter det beslutet
+lokalt, med ett utevärde från huset:
+
+| | |
+|---|---|
+| **Start** | inne > 24 °C **och** ute > 20 °C **och** inne − ute ≥ **3,0 K** |
+| **Slut** | inne − ute < **1,0 K**, inne ≤ 23,5 °C eller ute ≤ 19,7 °C (20 °C − 0,3 K dödband) |
+| **Genast** | uteluften inte svalare än inne, inget giltigt utevärde (äldre än 60 min), vakten avstängd |
+| **Hålltid** | efter varje omkoppling minst **15 min** i det nya tillståndet |
+
+- I vila går masteraggregaten i **AUTO** (värmeåtervinning). För att kyla ställer vakten in
+  **luftflödet Master→Slave** (steg 2 på dagen, steg 1 på natten), precis som SMART-firmwaren gör vid free
+  cooling; innegivaren sitter i höljets nedre del och fångar rumstemperaturen, bryggans medelvärde och
+  hysteresen i slutet tar upp luftflödets inverkan
+  (Slave→Master kan väljas som `cool_mode`). Därefter återställer vakten det tidigare tillståndet **exakt**.
+  Så länge den är aktiv ersätter den SMART på de styrda aggregaten med viloläget (kan stängas av).
+- **Tålig i praktiken:** en start räknas som bekräftad först när aggregatet rapporterar kylläget; ett
+  kommando som kommer fram sent tas över, en obekräftad återställning upprepas (syns som
+  ”Restore not confirmed”). Efter en NeuraCell-X-skyddsfas eller ett avbrott i bryggan gäller en karenstid;
+  gamla aggregatvärden (> 10 min) eller en brygga som rapporteras offline spärrar varje beslut, retained
+  MQTT-värden ignoreras.
+- **Utevärde** – en givare vid huset går alltid före, en väderstation är bara reserven:
+  - MQTT `ambientika/weather` → `{"temperature": 21.4, "humidity": 60}` (Shelly, ESPHome,
+    Home Assistant …) eller `ambientika/dewpoint/outdoor_temp` (bara talet, samma topic som
+    NeuraCell-X daggpunktsberäkning)
+  - HTTP `POST /api/freecooling/outdoor` `{"temperature": 21.4, "humidity": 60, "kind": "sensor"}`
+  - OpenWeatherMap som hämtas av backend (`OWM_API_KEY`, `OWM_LOCATION` i `.env`); PWA:n rapporterar
+    också sitt OpenWeatherMap-värde som reserv
+- Av, Borta, Övervakning och manuellt valda luftflödeslägen lämnas **orörda**. Om någon ställer om under
+  kylningen drar sig vakten tillbaka under en paus (60 min).
+  **NeuraCell-X (radon/daggpunkt) har alltid företräde.**
+- **Logg** – varje omkoppling sparas i SQLite (400 dagar) med inne-/utevärde, utevärdets källa och ålder,
+  läge före/efter och orsak, och kan exporteras som CSV. Därmed går anläggningens arbetssätt att belägga.
+
+Slå på och ställ in på fliken **❄️ Free Cooling** i appen (eller `FREECOOLING_ENABLED=true`
+i `.env`; värden från appen gäller och överlever en omstart). Som standard styr vakten alla
+**masteraggregat** – slavarna i en zon följer sin master; enskilda aggregat kan väljas uttryckligen.
+Nattsteget gäller i mörker (aggregatets skymningssensor) eller under en fast nattid
+(`22:00-06:00`, tidszon `TZ`).
+
+**API:** `GET /api/freecooling` (status), `GET|PUT /api/freecooling/config`,
+`GET /api/freecooling/log` och `/log.csv`, `POST /api/freecooling/outdoor`,
+`POST /api/freecooling/evaluate`.
 
 ---
 

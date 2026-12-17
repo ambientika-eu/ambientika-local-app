@@ -1,4 +1,4 @@
-🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [PL](README.pl.md) · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · **CS**
+🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [PL](README.pl.md) · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · **CS** · [SL](README.sl.md)
 
 # Ambientika Local App 🏠
 
@@ -107,6 +107,7 @@ docker compose up -d --build
 | Zobrazení alarmu filtru | ✅ |
 | **NeuraCell-X® – Ochrana proti radonu (patent přihlášen)** | ✅ |
 | **NeuraCell-X® – Řízení podle rosného bodu** | ✅ |
+| **Hlídač free coolingu – minimální rozdíl, doba držení, čidlo u domu, protokol** | ✅ |
 | PWA – instalovatelná na mobil i PC | ✅ |
 | Offline režim (Service Worker) | ✅ |
 | Živé aktualizace přes WebSocket | ✅ |
@@ -136,6 +137,57 @@ přímo do vlastní záložky, plně lokálně:
 
 **Nové API endpointy:** `GET /api/neuracell`, `POST /api/neuracell/radon` `{active}`,
 `POST /api/neuracell/dewpoint` `{block}`.
+
+---
+
+## ❄️ Hlídač free coolingu
+
+Režim SMART jednotek porovnává vnitřní hodnotu masteru s venkovní hodnotou
+**meteostanice v okolí**. Když jsou si obě blízké, rozhoduje o spuštění free coolingu jen odchylka stanice –
+a jednotky pak mohou chladit, i když je venku tepleji. Hlídač toto rozhodnutí nahrazuje lokálně, s venkovní
+hodnotou naměřenou u domu:
+
+| | |
+|---|---|
+| **Start** | uvnitř > 24 °C **a** venku > 20 °C **a** uvnitř − venku ≥ **3,0 K** |
+| **Konec** | uvnitř − venku < **1,0 K**, uvnitř ≤ 23,5 °C nebo venku ≤ 19,7 °C (20 °C − 0,3 K pásmo necitlivosti) |
+| **Ihned** | venkovní vzduch není chladnější než vnitřní, žádná platná venkovní hodnota (starší než 60 min), hlídač vypnutý |
+| **Doba držení** | po každém přepnutí nejméně **15 min** v novém stavu |
+
+- V klidu běží mastery v režimu **AUTO** (rekuperace tepla). Pro chlazení nastaví hlídač
+  **proudění vzduchu Master→Slave** (ve dne stupeň 2, v noci stupeň 1), stejně jako to dělá firmware SMART
+  při free coolingu; vnitřní čidlo je ve spodní části krytu a snímá teplotu místnosti, průměrovaná hodnota
+  bridge a hystereze na konci vyrovnávají vliv proudění vzduchu
+  (Slave→Master lze zvolit jako `cool_mode`). Poté hlídač **přesně** obnoví předchozí stav.
+  Dokud je aktivní, nahrazuje SMART na řízených jednotkách klidovým režimem (lze vypnout).
+- **Odolný v praxi:** start platí za potvrzený teprve tehdy, když jednotka ohlásí režim chlazení; povel,
+  který dorazil se zpožděním, se převezme, nepotvrzený návrat se opakuje (zobrazeno jako
+  „Restore not confirmed“). Po fázi ochrany NeuraCell-X nebo po výpadku bridge platí ochranná lhůta; stará
+  data jednotky (> 10 min) nebo bridge hlášený jako offline blokují každé rozhodnutí, hodnoty MQTT retained
+  se ignorují.
+- **Venkovní hodnota** – čidlo u domu má vždy přednost, meteostanice je jen záloha:
+  - MQTT `ambientika/weather` → `{"temperature": 21.4, "humidity": 60}` (Shelly, ESPHome,
+    Home Assistant …) nebo `ambientika/dewpoint/outdoor_temp` (pouhé číslo, stejný topic jako
+    výpočet rosného bodu NeuraCell-X)
+  - HTTP `POST /api/freecooling/outdoor` `{"temperature": 21.4, "humidity": 60, "kind": "sensor"}`
+  - OpenWeatherMap dotazovaný backendem (`OWM_API_KEY`, `OWM_LOCATION` v `.env`); také PWA hlásí svou
+    hodnotu OpenWeatherMap jako zálohu
+- Vypnuto, Mimo domov, Dohled a ručně zvolené režimy proudění vzduchu zůstávají **nedotčené**. Pokud někdo
+  během chlazení změní režim, hlídač se na dobu pauzy (60 min) stáhne.
+  **NeuraCell-X (radon/rosný bod) má vždy přednost.**
+- **Protokol** – každé přepnutí se zaznamená do SQLite (400 dní) s vnitřní/venkovní hodnotou, zdrojem a
+  stářím venkovní hodnoty, režimem před/po a důvodem a lze je exportovat jako CSV. Fungování zařízení je tak
+  doložitelné.
+
+Zapnutí a nastavení na kartě **❄️ Free Cooling** v aplikaci (nebo `FREECOOLING_ENABLED=true`
+v `.env`; hodnoty z aplikace mají přednost a přežijí restart). Ve výchozím nastavení hlídač řídí všechny
+**mastery** – jednotky slave v zóně následují svůj master; konkrétní jednotky lze výslovně vybrat.
+Noční stupeň platí za tmy (soumrakový senzor jednotky) nebo v pevně daném nočním čase
+(`22:00-06:00`, časové pásmo `TZ`).
+
+**API:** `GET /api/freecooling` (stav), `GET|PUT /api/freecooling/config`,
+`GET /api/freecooling/log` a `/log.csv`, `POST /api/freecooling/outdoor`,
+`POST /api/freecooling/evaluate`.
 
 ---
 

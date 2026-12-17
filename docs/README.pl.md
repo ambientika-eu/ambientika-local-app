@@ -1,4 +1,4 @@
-🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · **PL** · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · [CS](README.cs.md)
+🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · **PL** · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · [CS](README.cs.md) · [SL](README.sl.md)
 
 # Ambientika Local App 🏠
 
@@ -107,6 +107,7 @@ docker compose up -d --build
 | Wskaźnik alarmu filtra | ✅ |
 | **NeuraCell-X® – Ochrona przed radonem (zgłoszone do opatentowania)** | ✅ |
 | **NeuraCell-X® – Sterowanie punktem rosy** | ✅ |
+| **Strażnik free coolingu – minimalna różnica, czas podtrzymania, czujnik przy domu, dziennik** | ✅ |
 | PWA – instalowalna na telefonie i komputerze | ✅ |
 | Tryb offline (Service Worker) | ✅ |
 | Aktualizacje na żywo przez WebSocket | ✅ |
@@ -136,6 +137,57 @@ bezpośrednio na osobnej karcie, w pełni lokalnie:
 
 **Nowe punkty końcowe API:** `GET /api/neuracell`, `POST /api/neuracell/radon` `{active}`,
 `POST /api/neuracell/dewpoint` `{block}`.
+
+---
+
+## ❄️ Strażnik free coolingu
+
+Tryb SMART urządzeń porównuje wartość wewnętrzną mastera z wartością zewnętrzną
+**stacji pogodowej w okolicy**. Gdy obie są zbliżone, o uruchomieniu free coolingu decyduje wyłącznie
+odchyłka stacji – i urządzenia mogą chłodzić, choć na zewnątrz jest cieplej. Strażnik zastępuje tę decyzję
+lokalnie, wartością zewnętrzną mierzoną przy domu:
+
+| | |
+|---|---|
+| **Start** | wewnątrz > 24 °C **i** na zewnątrz > 20 °C **i** wewnątrz − na zewnątrz ≥ **3,0 K** |
+| **Koniec** | wewnątrz − na zewnątrz < **1,0 K**, wewnątrz ≤ 23,5 °C lub na zewnątrz ≤ 19,7 °C (20 °C − 0,3 K strefy nieczułości) |
+| **Natychmiast** | powietrze zewnętrzne nie chłodniejsze niż wewnętrzne, brak ważnej wartości zewnętrznej (starsza niż 60 min), strażnik wyłączony |
+| **Czas podtrzymania** | po każdym przełączeniu co najmniej **15 min** w nowym stanie |
+
+- W spoczynku mastery pracują w trybie **AUTO** (odzysk ciepła). Aby chłodzić, strażnik ustawia
+  **przepływ powietrza Master→Slave** (w dzień bieg 2, w nocy bieg 1), tak jak robi to firmware SMART przy
+  free coolingu; czujnik wewnętrzny znajduje się w dolnej części obudowy i mierzy temperaturę pomieszczenia,
+  a uśredniona wartość bridge'a i histereza na końcu niwelują wpływ przepływu powietrza
+  (Slave→Master można wybrać jako `cool_mode`). Potem strażnik przywraca **dokładnie** poprzedni stan.
+  Dopóki jest aktywny, zastępuje SMART w sterowanych urządzeniach trybem spoczynkowym (można to wyłączyć).
+- **Odporny w praktyce:** start uznaje się za potwierdzony dopiero wtedy, gdy urządzenie zgłosi tryb
+  chłodzenia; polecenie, które dotarło z opóźnieniem, zostaje przejęte, niepotwierdzony powrót jest
+  powtarzany (widoczny jako „Restore not confirmed”). Po fazie ochrony NeuraCell-X lub przerwie w pracy
+  bridge'a obowiązuje okres karencji; stare dane urządzenia (> 10 min) lub bridge zgłoszony jako offline
+  blokują każdą decyzję, wartości MQTT retained są ignorowane.
+- **Wartość zewnętrzna** – czujnik przy domu ma zawsze pierwszeństwo, stacja pogodowa jest tylko rezerwą:
+  - MQTT `ambientika/weather` → `{"temperature": 21.4, "humidity": 60}` (Shelly, ESPHome,
+    Home Assistant …) lub `ambientika/dewpoint/outdoor_temp` (sama liczba, ten sam temat co
+    obliczanie punktu rosy NeuraCell-X)
+  - HTTP `POST /api/freecooling/outdoor` `{"temperature": 21.4, "humidity": 60, "kind": "sensor"}`
+  - OpenWeatherMap odpytywany przez backend (`OWM_API_KEY`, `OWM_LOCATION` w `.env`); PWA również zgłasza
+    swoją wartość OpenWeatherMap jako rezerwę
+- Wyłączony, Poza domem, Nadzór oraz ręcznie wybrane tryby przepływu powietrza pozostają **nietknięte**. Jeśli
+  ktoś zmieni tryb podczas chłodzenia, strażnik wycofuje się na czas przerwy (60 min).
+  **NeuraCell-X (radon/punkt rosy) ma zawsze pierwszeństwo.**
+- **Dziennik** – każde przełączenie jest zapisywane w SQLite (400 dni) z wartością wewnętrzną/zewnętrzną,
+  źródłem i wiekiem wartości zewnętrznej, trybem przed/po oraz przyczyną i można je wyeksportować jako CSV.
+  Dzięki temu sposób pracy instalacji da się udokumentować.
+
+Włączanie i ustawianie na karcie **❄️ Free Cooling** aplikacji (lub `FREECOOLING_ENABLED=true`
+w `.env`; wartości z aplikacji mają pierwszeństwo i przetrwają ponowne uruchomienie). Domyślnie strażnik
+steruje wszystkimi **masterami** – slave'y strefy podążają za swoim masterem; wybrane urządzenia można
+wskazać wprost. Bieg nocny obowiązuje w ciemności (czujnik zmierzchu urządzenia) lub w stałych godzinach
+nocnych (`22:00-06:00`, strefa czasowa `TZ`).
+
+**API:** `GET /api/freecooling` (stan), `GET|PUT /api/freecooling/config`,
+`GET /api/freecooling/log` i `/log.csv`, `POST /api/freecooling/outdoor`,
+`POST /api/freecooling/evaluate`.
 
 ---
 

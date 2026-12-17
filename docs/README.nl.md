@@ -1,4 +1,4 @@
-🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · **NL** · [PL](README.pl.md) · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · [CS](README.cs.md)
+🌐 [DE](../README.md) · [EN](README.en.md) · [IT](README.it.md) · [FR](README.fr.md) · [ES](README.es.md) · **NL** · [PL](README.pl.md) · [PT](README.pt.md) · [SV](README.sv.md) · [DA](README.da.md) · [CS](README.cs.md) · [SL](README.sl.md)
 
 # Ambientika Local App 🏠
 
@@ -107,6 +107,7 @@ docker compose up -d --build
 | Filteralarm-weergave | ✅ |
 | **NeuraCell-X® – Radonbescherming (patent aangevraagd)** | ✅ |
 | **NeuraCell-X® – Dauwpuntregeling** | ✅ |
+| **Free-cooling-bewaker – minimaal verschil, houdtijd, sensor aan het huis, logboek** | ✅ |
 | PWA – installeerbaar op mobiel & pc | ✅ |
 | Offline-modus (Service Worker) | ✅ |
 | WebSocket live-updates | ✅ |
@@ -136,6 +137,57 @@ rechtstreeks op een eigen tab, volledig lokaal:
 
 **Nieuwe API-endpoints:** `GET /api/neuracell`, `POST /api/neuracell/radon` `{active}`,
 `POST /api/neuracell/dewpoint` `{block}`.
+
+---
+
+## ❄️ Free-cooling-bewaker
+
+De SMART-modus van de units vergelijkt de binnenwaarde van de master met de buitenwaarde van een
+**weerstation in de omgeving**. Liggen beide dicht bij elkaar, dan beslist alleen de afwijking van het
+station of free cooling start – en dan wordt er mogelijk gekoeld terwijl het buiten warmer is. De bewaker
+vervangt die beslissing lokaal, met een buitenwaarde van het huis:
+
+| | |
+|---|---|
+| **Start** | binnen > 24 °C **en** buiten > 20 °C **en** binnen − buiten ≥ **3,0 K** |
+| **Einde** | binnen − buiten < **1,0 K**, binnen ≤ 23,5 °C of buiten ≤ 19,7 °C (20 °C − 0,3 K dode band) |
+| **Direct** | buitenlucht niet koeler dan binnen, geen geldige buitenwaarde (ouder dan 60 min), bewaker uit |
+| **Houdtijd** | na elke omschakeling minstens **15 min** in de nieuwe toestand |
+
+- In rust draaien de masters in **AUTO** (warmteterugwinning). Om te koelen stelt de bewaker de
+  **luchtstroom Master→Slave** in (overdag stand 2, 's nachts stand 1), zoals ook de SMART-firmware bij free
+  cooling doet; de binnensensor zit onder in de behuizing en meet de ruimtetemperatuur, de gemiddelde waarde
+  van de bridge en de hysterese aan het einde vangen de invloed van de luchtstroom op
+  (Slave→Master is te kiezen als `cool_mode`). Daarna herstelt de bewaker de vorige toestand **exact**.
+  Zolang hij actief is, vervangt hij SMART op de bestuurde units door de rustmodus (uitschakelbaar).
+- **Bestand tegen de praktijk:** een start geldt pas als bevestigd wanneer de unit de koelmodus meldt; een
+  te laat aangekomen commando wordt overgenomen, een niet bevestigde terugschakeling wordt herhaald
+  (zichtbaar als "Restore not confirmed"). Na een NeuraCell-X-beschermingsfase of een onderbreking van de
+  bridge geldt een wachttijd; oude gegevens van de unit (> 10 min) of een bridge die offline is gemeld
+  blokkeren elke beslissing, retained MQTT-waarden worden genegeerd.
+- **Buitenwaarde** – een sensor aan het huis gaat altijd voor, een weerstation is alleen de terugvaloptie:
+  - MQTT `ambientika/weather` → `{"temperature": 21.4, "humidity": 60}` (Shelly, ESPHome,
+    Home Assistant …) of `ambientika/dewpoint/outdoor_temp` (alleen het getal, hetzelfde topic als
+    de dauwpuntberekening van NeuraCell-X)
+  - HTTP `POST /api/freecooling/outdoor` `{"temperature": 21.4, "humidity": 60, "kind": "sensor"}`
+  - OpenWeatherMap opgevraagd door de backend (`OWM_API_KEY`, `OWM_LOCATION` in `.env`); de PWA meldt
+    haar OpenWeatherMap-waarde ook als terugvaloptie
+- Uit, Afwezig, Bewaking en met de hand gekozen luchtstroommodi blijven **ongemoeid**. Stelt iemand tijdens
+  het koelen iets anders in, dan trekt de bewaker zich terug voor een pauze (60 min).
+  **NeuraCell-X (radon/dauwpunt) heeft altijd voorrang.**
+- **Logboek** – elke omschakeling wordt met binnen-/buitenwaarde, bron en ouderdom van de buitenwaarde, modus
+  ervoor/erna en reden vastgelegd in SQLite (400 dagen) en kan als CSV worden geëxporteerd. Zo is de werking
+  van de installatie aantoonbaar.
+
+Inschakelen en instellen op het tabblad **❄️ Free Cooling** van de app (of `FREECOOLING_ENABLED=true`
+in `.env`; waarden uit de app winnen en overleven een herstart). Standaard bestuurt de bewaker alle
+**masters** – de slaves van een zone volgen hun master; bepaalde units kunnen uitdrukkelijk worden gekozen.
+De nachtstand geldt bij duisternis (schemersensor van de unit) of in een vaste nachttijd
+(`22:00-06:00`, tijdzone `TZ`).
+
+**API:** `GET /api/freecooling` (status), `GET|PUT /api/freecooling/config`,
+`GET /api/freecooling/log` en `/log.csv`, `POST /api/freecooling/outdoor`,
+`POST /api/freecooling/evaluate`.
 
 ---
 
