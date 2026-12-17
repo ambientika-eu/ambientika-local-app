@@ -4,10 +4,12 @@
 
 > **Umiejscowienie.** Zalecanym trybem pracy Local App jest mostek chmurowy
 > (`docker-compose.yml`): sprawdzony w praktyce i przeznaczony do eksploatacji
-> bieżącej. Opisany tutaj tryb lokalny zaprojektowano jako **poziom awaryjny**.
-> Utrzymuje instalację w gotowości do obsługi, gdy serwer Ambientika jest
-> nieosiągalny — podczas okien serwisowych, awarii sieci lub w obiektach, dla których
-> nie przewidziano stałego łącza internetowego. Nie zastępuje trybu standardowego.
+> bieżącej. Opisany tutaj tryb lokalny jest przeznaczony dla **zaawansowanych
+> użytkowników, którzy chcą korzystać z instalacji niezależnie od serwera
+> Ambientika**, całkowicie bez chmury. Ponadto utrzymuje instalację w gotowości do
+> obsługi, gdy serwer Ambientika jest nieosiągalny — podczas okien serwisowych,
+> awarii sieci lub w obiektach, dla których nie przewidziano stałego łącza
+> internetowego.
 
 W tym trybie Ambientika Local App (FastAPI + PWA) prowadzi instalację **bez serwera
 Ambientika i bez połączenia internetowego**. W porównaniu z trybem standardowym
@@ -190,5 +192,6 @@ Lokalny tryb pracy jest udostępniany jako **wydanie kontrolowane (tryb obserwac
 walidacja w terenie na całym wdrożonym zasobie firmware nie została jeszcze
 zakończona, a informacje zwrotne z instalacji są na bieżąco uwzględniane. Do
 eksploatacji bieżącej zalecanym wariantem pozostaje mostek chmurowy; tryb lokalny
-jest poziomem awaryjnym na wypadek nieosiągalności serwera. Uwagi prosimy zgłaszać
-przez issues tego repozytorium.
+jest przeznaczony dla zaawansowanych użytkowników, którzy chcą być niezależni od
+serwera, oraz stanowi poziom awaryjny na wypadek nieosiągalności serwera. Uwagi
+prosimy zgłaszać przez issues tego repozytorium.

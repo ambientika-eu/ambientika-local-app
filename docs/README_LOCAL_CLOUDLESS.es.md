@@ -4,10 +4,12 @@
 
 > **Encuadre.** El modo de funcionamiento recomendado de la Local App es el bridge en
 > la nube (`docker-compose.yml`): probado en campo y previsto para el funcionamiento
-> habitual. El modo local aquí descrito está concebido como **nivel de respaldo**.
-> Mantiene la instalación operativa cuando el servidor Ambientika no está accesible —
-> durante ventanas de mantenimiento, incidencias de red o en edificios en los que no
-> se prevé una conexión permanente a internet. No sustituye al modo estándar.
+> habitual. El modo local aquí descrito está pensado para **usuarios avanzados que
+> quieren gestionar su instalación con independencia del servidor Ambientika**,
+> completamente sin la nube. Además mantiene la instalación operativa cuando el
+> servidor Ambientika no está accesible — durante ventanas de mantenimiento,
+> incidencias de red o en edificios en los que no se prevé una conexión permanente a
+> internet.
 
 En este modo, la Ambientika Local App (FastAPI + PWA) gobierna la instalación **sin
 servidor Ambientika y sin conexión a internet**. Frente al modo estándar solo cambia
@@ -192,5 +194,6 @@ El modo local se suministra como **entrega controlada (modo de observación)**: 
 validación en campo sobre todo el parque de firmware desplegado aún no ha concluido y
 el retorno de las instalaciones se incorpora de forma continua a la validación. Para
 el funcionamiento habitual, el bridge en la nube sigue siendo la variante recomendada;
-el modo local es el nivel de respaldo para el caso de que el servidor no esté
-accesible. Rogamos comunicar el retorno a través de las issues de este repositorio.
+el modo local está pensado para usuarios avanzados que quieren ser independientes del
+servidor, y es el nivel de respaldo para el caso de que el servidor no esté accesible.
+Rogamos comunicar el retorno a través de las issues de este repositorio.

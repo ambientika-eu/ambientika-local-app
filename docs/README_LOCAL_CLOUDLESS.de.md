@@ -4,10 +4,11 @@
 
 > **Einordnung.** Der empfohlene Betriebsmodus der Local App ist die Cloud-Bridge
 > (`docker-compose.yml`): im Feld bewährt und für den Regelbetrieb vorgesehen. Der
-> hier beschriebene lokale Betriebsmodus ist als **Rückfallebene** ausgelegt. Er hält
-> die Anlage bedienbar, wenn der Ambientika-Server nicht erreichbar ist — bei
-> Wartungsfenstern, Netzstörungen oder in Objekten, für die eine dauerhafte
-> Internetanbindung nicht vorgesehen ist. Er ersetzt den Standardmodus nicht.
+> hier beschriebene lokale Betriebsmodus ist für **Power-User gedacht, die ihre
+> Anlage unabhängig vom Ambientika-Server betreiben wollen**, komplett ohne Cloud. Er
+> hält die Anlage außerdem bedienbar, wenn der Ambientika-Server nicht erreichbar ist
+> — bei Wartungsfenstern, Netzstörungen oder in Objekten, für die eine dauerhafte
+> Internetanbindung nicht vorgesehen ist.
 
 In diesem Modus betreibt die Ambientika Local App (FastAPI + PWA) die Anlage **ohne
 Ambientika-Server und ohne Internetverbindung**. Gegenüber dem Standardmodus ändert
@@ -218,5 +219,6 @@ Der lokale Betriebsmodus wird als **kontrollierte Auslieferung (Beobachtungsmodu
 bereitgestellt: Die Feldvalidierung über den gesamten ausgelieferten Firmwarebestand
 ist noch nicht abgeschlossen, Rückmeldungen aus Installationen fließen laufend in die
 Freigabe ein. Für den Regelbetrieb bleibt die Cloud-Bridge die empfohlene Variante;
-der lokale Modus ist die Rückfallebene für den Fall, dass der Server nicht erreichbar
-ist. Rückmeldungen bitte über die Issues dieses Repositories.
+der lokale Modus ist für Power-User gedacht, die vom Server unabhängig sein wollen,
+und die Rückfallebene für den Fall, dass der Server nicht erreichbar ist.
+Rückmeldungen bitte über die Issues dieses Repositories.

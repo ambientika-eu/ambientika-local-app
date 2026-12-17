@@ -4,10 +4,11 @@
 
 > **Inquadramento.** La modalità operativa consigliata della Local App è il bridge
 > cloud (`docker-compose.yml`): collaudata sul campo e prevista per l'esercizio
-> ordinario. La modalità locale qui descritta è concepita come **livello di riserva**.
-> Mantiene l'impianto utilizzabile quando il server Ambientika non è raggiungibile —
-> durante finestre di manutenzione, disservizi di rete o in edifici per i quali non è
-> prevista una connessione internet permanente. Non sostituisce la modalità standard.
+> ordinario. La modalità locale qui descritta è pensata per gli **utenti esperti che
+> vogliono gestire il proprio impianto in modo indipendente dal server Ambientika**,
+> completamente senza cloud. Mantiene inoltre l'impianto utilizzabile quando il server
+> Ambientika non è raggiungibile — durante finestre di manutenzione, disservizi di
+> rete o in edifici per i quali non è prevista una connessione internet permanente.
 
 In questa modalità la Ambientika Local App (FastAPI + PWA) gestisce l'impianto **senza
 server Ambientika e senza connessione internet**. Rispetto alla modalità standard
@@ -192,5 +193,6 @@ La modalità operativa locale viene fornita come **rilascio controllato (modalit
 osservazione)**: la validazione sul campo sull'intero parco firmware distribuito non è
 ancora conclusa e i riscontri dalle installazioni confluiscono costantemente nel
 rilascio. Per l'esercizio ordinario il bridge cloud resta la variante consigliata; la
-modalità locale è il livello di riserva per il caso in cui il server non sia
-raggiungibile. Si prega di inviare i riscontri tramite le issue di questo repository.
+modalità locale è pensata per gli utenti esperti che vogliono essere indipendenti dal
+server, ed è il livello di riserva per il caso in cui il server non sia raggiungibile.
+Si prega di inviare i riscontri tramite le issue di questo repository.

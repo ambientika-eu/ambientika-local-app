@@ -4,11 +4,12 @@
 
 > **Positionnement.** Le mode de fonctionnement recommandé de la Local App est le
 > bridge cloud (`docker-compose.yml`) : éprouvé sur le terrain et prévu pour
-> l'exploitation courante. Le mode local décrit ici est conçu comme un **niveau de
-> repli**. Il maintient l'installation utilisable lorsque le serveur Ambientika est
-> injoignable — lors de fenêtres de maintenance, de pannes réseau ou dans des
-> bâtiments où une connexion internet permanente n'est pas prévue. Il ne remplace pas
-> le mode standard.
+> l'exploitation courante. Le mode local décrit ici s'adresse aux **utilisateurs
+> avancés qui veulent exploiter leur installation indépendamment du serveur
+> Ambientika**, entièrement sans cloud. Il maintient en outre l'installation
+> utilisable lorsque le serveur Ambientika est injoignable — lors de fenêtres de
+> maintenance, de pannes réseau ou dans des bâtiments où une connexion internet
+> permanente n'est pas prévue.
 
 Dans ce mode, l'Ambientika Local App (FastAPI + PWA) pilote l'installation **sans
 serveur Ambientika et sans connexion internet**. Par rapport au mode standard, seule
@@ -193,5 +194,6 @@ Le mode local est fourni sous forme de **livraison contrôlée (mode d'observati
 la validation sur le terrain sur l'ensemble du parc de firmwares déployés n'est pas
 encore achevée et les retours des installations alimentent en continu la validation.
 Pour l'exploitation courante, le bridge cloud reste la variante recommandée ; le mode
-local est le niveau de repli au cas où le serveur serait injoignable. Merci de faire
+local s'adresse aux utilisateurs avancés qui veulent être indépendants du serveur, et
+sert de niveau de repli au cas où le serveur serait injoignable. Merci de faire
 remonter vos retours via les issues de ce dépôt.

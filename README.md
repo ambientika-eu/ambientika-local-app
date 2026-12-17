@@ -26,7 +26,7 @@ Die App und die Steuerung laufen immer lokal im Heimnetz. Für die **Geräteanbi
 - **Standard – Cloud-Bridge:** `docker-compose.yml` startet die `ambientika-mqtt-bridge`, die die Ambientika-Cloud abfragt und die Daten lokal per MQTT bereitstellt. Benötigt eine einmalige Cloud-Anmeldung (`AMBIENTIKA_EMAIL` / `AMBIENTIKA_PASSWORD`) und Internet.
 - **Lokal – ohne Server:** `docker-compose.local.yml` spricht die Geräte über die lokale TCP-Bridge (`ambientika_local_bridge.py`, Port 11000) direkt im LAN an — **ohne Cloud-Server und ohne dauerhafte Internetverbindung**. Einrichtung: [`README_LOCAL_CLOUDLESS.md`](docs/README_LOCAL_CLOUDLESS.de.md) und [`CLOUD-INTEGRATION.md`](docs/CLOUD-INTEGRATION.de.md).
 
-> Der Standardmodus ist im Feld bewährt und für den Regelbetrieb vorgesehen. Der lokale Modus ist die **Rückfallebene**: Er hält die Anlage bedienbar, wenn der Ambientika-Server nicht erreichbar ist, und deckt Objekte ohne dauerhafte Internetanbindung ab. Er ersetzt den Standardmodus nicht.
+> Der Standardmodus ist im Feld bewährt und für die meisten Anlagen die richtige Wahl. Der lokale Modus ist für **Power-User gedacht, die ihre Anlage unabhängig vom Ambientika-Server betreiben wollen**, komplett ohne Cloud. Er hält die Anlage außerdem bedienbar, wenn der Ambientika-Server nicht erreichbar ist, und deckt Objekte ohne dauerhafte Internetanbindung ab.
 
 Die Taupunkt-/Feuchteschutz-Funktion läuft ohnehin autonom im Gerät und ist von beidem unabhängig.
 
@@ -294,4 +294,4 @@ Es gibt zwei Wege, die Anlage ohne den Ambientika-Server zu betreiben:
 
 Beide setzen auf einer Anlage auf, die einmalig über die Ambientika-App in Betrieb genommen wurde; danach bleibt alles im Haus.
 
-Der Standardmodus über den Ambientika-Server ist im Feld bewährt und bleibt die empfohlene Variante für den Regelbetrieb. Die serverlosen Varianten sind als **Rückfallebene** gedacht — für Wartungsfenster, Netzstörungen oder Objekte ohne dauerhafte Internetanbindung. Sie sind neu und noch nicht an allen Firmwareständen erprobt und werden deshalb im Beobachtungsmodus ausgeliefert.
+Der Standardmodus über den Ambientika-Server ist im Feld bewährt und bleibt die empfohlene Variante für den Regelbetrieb. Die serverlosen Varianten sind für **Power-User gedacht, die vom Ambientika-Server unabhängig sein wollen**, und als Rückfallebene — für Wartungsfenster, Netzstörungen oder Objekte ohne dauerhafte Internetanbindung. Sie sind neu und noch nicht an allen Firmwareständen erprobt und werden deshalb im Beobachtungsmodus ausgeliefert.

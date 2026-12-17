@@ -4,10 +4,10 @@
 
 > **Placering.** Det rekommenderade driftläget för Local App är molnbryggan
 > (`docker-compose.yml`): beprövad i fält och avsedd för normal drift. Det lokala
-> driftläge som beskrivs här är utformat som en **reservnivå**. Det håller anläggningen
-> användbar när Ambientika-servern inte kan nås — vid underhållsfönster, nätstörningar
-> eller i byggnader där permanent internetanslutning inte är avsedd. Det ersätter inte
-> standardläget.
+> driftläge som beskrivs här är avsett för **avancerade användare som vill driva sin
+> anläggning oberoende av Ambientika-servern**, helt utan moln. Det håller dessutom
+> anläggningen användbar när Ambientika-servern inte kan nås — vid underhållsfönster,
+> nätstörningar eller i byggnader där permanent internetanslutning inte är avsedd.
 
 I detta läge driver Ambientika Local App (FastAPI + PWA) anläggningen **utan
 Ambientika-server och utan internetanslutning**. Jämfört med standardläget ändras
@@ -188,7 +188,7 @@ isärskilt myndighetsföreskrivna radontrösklar — ska sättas vid idrifttagni
 
 Det lokala driftläget tillhandahålls som en **kontrollerad leverans (observationsläge)**:
 fältvalideringen över hela det levererade firmwarebeståndet är ännu inte avslutad, och
-återkoppling från installationer arbetas löpande in i frisläppningen. För normal drift
-är molnbryggan fortsatt den rekommenderade varianten; det lokala läget är reservnivån
-för det fall servern inte kan nås. Återkoppling lämnas gärna via detta repositorys
-issues.
+återkoppling från installationer arbetas löpande in i frisläppningen. För normal drift är
+molnbryggan fortsatt den rekommenderade varianten; det lokala läget är avsett för
+avancerade användare som vill vara oberoende av servern, och är reservnivån för det fall
+servern inte kan nås. Återkoppling lämnas gärna via detta repositorys issues.

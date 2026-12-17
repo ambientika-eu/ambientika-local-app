@@ -4,10 +4,11 @@
 
 > **Positionering.** De aanbevolen bedrijfsmodus van de Local App is de cloudbridge
 > (`docker-compose.yml`): beproefd in het veld en bedoeld voor de reguliere werking.
-> De hier beschreven lokale bedrijfsmodus is opgezet als **terugvalniveau**. Hij houdt
-> de installatie bedienbaar wanneer de Ambientika-server niet bereikbaar is — bij
-> onderhoudsvensters, netwerkstoringen of in gebouwen waar een permanente
-> internetverbinding niet is voorzien. Hij vervangt de standaardmodus niet.
+> De hier beschreven lokale bedrijfsmodus is bedoeld voor **gevorderde gebruikers die
+> hun installatie onafhankelijk van de Ambientika-server willen gebruiken**, volledig
+> zonder cloud. Hij houdt de installatie bovendien bedienbaar wanneer de
+> Ambientika-server niet bereikbaar is — bij onderhoudsvensters, netwerkstoringen of
+> in gebouwen waar een permanente internetverbinding niet is voorzien.
 
 In deze modus draait de Ambientika Local App (FastAPI + PWA) de installatie **zonder
 Ambientika-server en zonder internetverbinding**. Ten opzichte van de standaardmodus
@@ -190,5 +191,6 @@ De lokale bedrijfsmodus wordt geleverd als **gecontroleerde uitlevering
 (observatiemodus)**: de veldvalidatie over het volledige uitgeleverde firmwarebestand
 is nog niet afgerond en terugkoppeling uit installaties wordt doorlopend in de
 vrijgave verwerkt. Voor de reguliere werking blijft de cloudbridge de aanbevolen
-variant; de lokale modus is het terugvalniveau voor het geval de server niet
+variant; de lokale modus is bedoeld voor gevorderde gebruikers die onafhankelijk van
+de server willen zijn, en is het terugvalniveau voor het geval de server niet
 bereikbaar is. Terugkoppeling graag via de issues van deze repository.

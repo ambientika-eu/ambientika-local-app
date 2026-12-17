@@ -4,10 +4,11 @@
 
 > **Scope.** The recommended operating mode of the Local App is the cloud bridge
 > (`docker-compose.yml`): proven in the field and intended for regular operation. The
-> local operating mode described here is designed as a **fallback**. It keeps the
-> installation operable when the Ambientika server cannot be reached — during
-> maintenance windows, network outages, or in buildings where a permanent internet
-> connection is not intended. It does not replace the standard mode.
+> local operating mode described here is for **power users who want to run their
+> installation independently of the Ambientika server**, entirely without the cloud.
+> It also keeps the installation operable when the Ambientika server cannot be
+> reached — during maintenance windows, network outages, or in buildings where a
+> permanent internet connection is not intended.
 
 In this mode the Ambientika Local App (FastAPI + PWA) runs the installation **without
 the Ambientika server and without an internet connection**. Compared to the standard
@@ -207,6 +208,7 @@ particular officially mandated radon thresholds — must be set at commissioning
 The local operating mode is provided as a **controlled release (observation mode)**:
 field validation across the entire deployed firmware base is not yet complete, and
 feedback from installations is continuously fed back into the release. For regular
-operation the cloud bridge remains the recommended variant; the local mode is the
-fallback for the case that the server cannot be reached. Please report feedback via
-the issues of this repository.
+operation the cloud bridge remains the recommended variant; the local mode is for
+power users who want to be independent of the server, and the fallback for the case
+that the server cannot be reached. Please report feedback via the issues of this
+repository.

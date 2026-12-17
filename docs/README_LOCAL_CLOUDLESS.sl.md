@@ -3,11 +3,11 @@
 # Ambientika Local App – lokalni način delovanja brez strežnika
 
 > **Področje uporabe.** Priporočeni način delovanja aplikacije Local App je bridge prek oblaka
-> (`docker-compose.yml`): preizkušen v praksi in namenjen rednemu obratovanju. Tukaj
-> opisani lokalni način delovanja je zasnovan kot **rezervna rešitev**. Sistem ohrani
-> uporaben, kadar strežnik Ambientika ni dosegljiv — med vzdrževalnimi deli, ob
-> izpadih omrežja ali v stavbah, kjer stalna internetna povezava ni predvidena.
-> Standardnega načina ne nadomešča.
+> (`docker-compose.yml`): preizkušen v praksi in namenjen rednemu obratovanju. Tukaj opisani
+> lokalni način delovanja je namenjen **naprednim uporabnikom, ki želijo svoj sistem
+> upravljati neodvisno od strežnika Ambientika**, povsem brez oblaka. Poleg tega sistem ohrani
+> uporaben, kadar strežnik Ambientika ni dosegljiv — med vzdrževalnimi deli, ob izpadih
+> omrežja ali v stavbah, kjer stalna internetna povezava ni predvidena.
 
 V tem načinu Ambientika Local App (FastAPI + PWA) upravlja sistem **brez strežnika
 Ambientika in brez internetne povezave**. V primerjavi s standardnim načinom se spremeni
@@ -204,9 +204,9 @@ zlasti uradno predpisane pragove za radon — je treba nastaviti ob zagonu.
 
 ## Stanje izdaje
 
-Lokalni način delovanja je na voljo kot **nadzorovana izdaja (opazovalni način)**:
-preverjanje v praksi na celotni nameščeni bazi strojne programske opreme še ni končano, povratne
-informacije iz sistemov pa se sproti vključujejo v izdajo. Za redno
-obratovanje ostaja priporočena različica bridge prek oblaka; lokalni način je
-rezervna rešitev za primer, ko strežnik ni dosegljiv. Povratne informacije prosimo sporočite prek
-zavihka Issues tega repozitorija.
+Lokalni način delovanja je na voljo kot **nadzorovana izdaja (opazovalni način)**: preverjanje v
+praksi na celotni nameščeni bazi strojne programske opreme še ni končano, povratne informacije iz
+sistemov pa se sproti vključujejo v izdajo. Za redno obratovanje ostaja priporočena različica
+bridge prek oblaka; lokalni način je namenjen naprednim uporabnikom, ki želijo biti neodvisni od
+strežnika, in je rezervna rešitev za primer, ko strežnik ni dosegljiv. Povratne informacije
+prosimo sporočite prek zavihka Issues tega repozitorija.

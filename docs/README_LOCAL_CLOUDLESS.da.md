@@ -4,10 +4,11 @@
 
 > **Placering.** Den anbefalede driftstilstand for Local App er cloud-bridgen
 > (`docker-compose.yml`): afprøvet i marken og beregnet til normal drift. Den lokale
-> driftstilstand, der beskrives her, er udformet som et **reserveniveau**. Den holder
-> anlægget betjeningsklart, når Ambientika-serveren ikke kan nås — ved
+> driftstilstand, der beskrives her, er beregnet til **avancerede brugere, der vil
+> drive deres anlæg uafhængigt af Ambientika-serveren**, helt uden cloud. Den holder
+> desuden anlægget betjeningsklart, når Ambientika-serveren ikke kan nås — ved
 > vedligeholdelsesvinduer, netværksforstyrrelser eller i bygninger, hvor en permanent
-> internetforbindelse ikke er forudsat. Den erstatter ikke standardtilstanden.
+> internetforbindelse ikke er forudsat.
 
 I denne tilstand driver Ambientika Local App (FastAPI + PWA) anlægget **uden
 Ambientika-server og uden internetforbindelse**. I forhold til standardtilstanden
@@ -193,5 +194,6 @@ Den lokale driftstilstand stilles til rådighed som en **kontrolleret levering
 (observationstilstand)**: feltvalideringen på tværs af hele den leverede
 firmwarebestand er endnu ikke afsluttet, og tilbagemeldinger fra installationer
 indarbejdes løbende i frigivelsen. Til normal drift forbliver cloud-bridgen den
-anbefalede variant; den lokale tilstand er reserveniveauet, hvis serveren ikke kan
+anbefalede variant; den lokale tilstand er beregnet til avancerede brugere, der
+vil være uafhængige af serveren, og er reserveniveauet, hvis serveren ikke kan
 nås. Tilbagemeldinger modtages gerne via dette repositorys issues.

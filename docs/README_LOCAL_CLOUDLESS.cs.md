@@ -4,10 +4,10 @@
 
 > **Zařazení.** Doporučeným provozním režimem Local App je cloudový most
 > (`docker-compose.yml`): ověřený v praxi a určený pro běžný provoz. Zde popsaný
-> lokální režim je navržen jako **záložní úroveň**. Udržuje zařízení ovladatelné v
-> případě, že server Ambientika není dostupný — při servisních oknech, výpadcích sítě
-> nebo v objektech, kde se trvalé připojení k internetu nepředpokládá. Standardní režim
-> nenahrazuje.
+> lokální režim je určen pro **pokročilé uživatele, kteří chtějí provozovat své
+> zařízení nezávisle na serveru Ambientika**, zcela bez cloudu. Navíc udržuje zařízení
+> ovladatelné v případě, že server Ambientika není dostupný — při servisních oknech,
+> výpadcích sítě nebo v objektech, kde se trvalé připojení k internetu nepředpokládá.
 
 V tomto režimu Ambientika Local App (FastAPI + PWA) provozuje zařízení **bez serveru
 Ambientika a bez připojení k internetu**. Oproti standardnímu režimu se mění pouze
@@ -189,5 +189,6 @@ provozu.
 Lokální provozní režim je poskytován jako **řízené vydání (režim pozorování)**:
 validace v provozu napříč celým dodaným firmwarovým portfoliem ještě není dokončena a
 zpětná vazba z instalací je průběžně zapracovávána. Pro běžný provoz zůstává
-doporučenou variantou cloudový most; lokální režim je záložní úrovní pro případ, že
-server není dostupný. Zpětnou vazbu prosím zasílejte přes issues tohoto repozitáře.
+doporučenou variantou cloudový most; lokální režim je určen pro pokročilé uživatele,
+kteří chtějí být na serveru nezávislí, a je záložní úrovní pro případ, že server není
+dostupný. Zpětnou vazbu prosím zasílejte přes issues tohoto repozitáře.
